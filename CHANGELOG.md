@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.1.2]
+
+### Fixes
+
+- increase right insets and simplify input focus (#7)
+
+## [0.1.1]
+
+### Fixes
+
+- use resolved packaging manifest paths (#4)
+
+- stabilize native presentation (#5)
+
 ## [0.1.0]
 
 ### Features

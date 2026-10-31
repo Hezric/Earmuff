@@ -849,7 +849,7 @@ checksum = "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
 
 [[package]]
 name = "earmuff"
-version = "0.1.0"
+version = "0.1.2"
 dependencies = [
  "linen-tray",
  "serde",
@@ -1961,8 +1961,8 @@ dependencies = [
 
 [[package]]
 name = "linen-tray"
-version = "0.1.1"
-source = "git+https://github.com/Hezric/Linen.git?tag=v0.1.1#e4d4116b540f15a8310fe457fabbe8ba47001d63"
+version = "0.1.4"
+source = "git+https://github.com/Hezric/Linen.git?tag=v0.1.4#51c55fa6a89d6bdf71ea76f73aa1ce1efda76b42"
 dependencies = [
  "serde",
  "tauri",
