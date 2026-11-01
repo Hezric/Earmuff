@@ -849,13 +849,14 @@ checksum = "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
 
 [[package]]
 name = "earmuff"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "linen-tray",
  "serde",
  "serde_json",
  "tauri",
  "tauri-build",
+ "toml 1.1.8+spec-1.1.0",
  "windows",
  "windows-core",
 ]
@@ -1961,8 +1962,8 @@ dependencies = [
 
 [[package]]
 name = "linen-tray"
-version = "0.1.4"
-source = "git+https://github.com/Hezric/Linen.git?tag=v0.1.4#51c55fa6a89d6bdf71ea76f73aa1ce1efda76b42"
+version = "0.1.5"
+source = "git+https://github.com/Hezric/Linen.git?tag=v0.1.5#6864024249353ef0a6e2dd3c2885a6948acfae7c"
 dependencies = [
  "serde",
  "tauri",
