@@ -1,5 +1,31 @@
 # Changelog
 
+## [0.2.4]
+
+### Fixes
+
+- show status-only tooltips (#21)
+
+## [0.2.3]
+
+### Fixes
+
+- smooth settings and retain tray identity
+
+## [0.2.2]
+
+### Fixes
+
+- keep native material active during flyout transitions with Linen 0.1.7
+
+- align icon weight and add presentation checks
+
+## [0.2.1]
+
+### Fixes
+
+- consume native geometry and shared surface (#13)
+
 ## [0.2.0]
 
 ### Features
