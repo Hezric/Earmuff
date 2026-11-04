@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.3.2]
+
+### Fixes
+
+- preserve right-click menus during entry
+
+## [0.3.1]
+
+### Fixes
+
+- retain rapid-click flyout openings
+
 ## [0.3.0]
 
 ### Features
