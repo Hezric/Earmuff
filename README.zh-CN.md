@@ -7,8 +7,14 @@
 
 <p align="center"><img src="docs/images/flyout.zh-CN.png" width="864" alt="Earmuff 浅色与深色浮窗"><br><sub>使用模拟设备的浏览器预览；Windows 中使用原生材质。</sub></p>
 
+插上耳机、切换输出设备，或是系统重置之后，Windows 有时会毫无预兆地把音量弹回满格——那一瞬间的爆音足以震疼耳朵。Earmuff 静静守在系统托盘里，赶在声音刺耳之前把它压下来。新设备默认受保护：音量跳到满格时降至 10%，其他高于 42% 的音量都会压回上限；每台设备也可单独开关。
 
-Earmuff 守候 Windows 输出设备，防止音量突然升高。新设备默认受保护：音量跳到满格时降至 10%，其他高于 42% 的音量会被压回上限。每台设备都可单独开关保护。
+| 能力 | Earmuff | Windows 音量合成器 | EarTrumpet / SoundSwitch |
+| --- | :---: | :---: | :---: |
+| 自动拦住突然飙到 100% 的爆音 | ✓ | ✗ | ✗ |
+| 按设备设置音量上限并即时压回 | ✓ | ✗ | ✗ |
+| 新接入的输出设备默认开启保护 | ✓ | ✗ | ✗ |
+| 定时暂停，到期自动恢复守护 | ✓ | ✗ | ✗ |
 
 ## 安装
 
@@ -37,11 +43,11 @@ npx skills add Hezric/Earmuff -g（Vercel skills CLI，https://github.com/vercel
 
 ## 使用
 
-单击托盘图标打开面板，右键可暂停、恢复或退出；打开过程中连续点击会保留打开请求，面板展开完成后再点击即可关闭。在设置中选择设备和音量限制。关闭保护的设备不会被调整；重启后恢复保护。设置默认保存在 `%APPDATA%\Earmuff\Earmuff.toml`。
+单击托盘图标展开或收起浮窗，右键可暂停、恢复或退出。在设置中可以勾选要保护的设备，并调整上限与回落音量。关闭保护的设备不会被改动；重启后会自动恢复保护。设置默认保存在 `%APPDATA%\Earmuff\Earmuff.toml`。
 
 Earmuff 限制的是 Windows 音量百分比，并非实测声压。
 
-Scoop 会自动启用便携数据。手动使用时，先停止程序，在 exe 旁建立空文件 `portable`，设置便会改用旁边的 `data/Earmuff.toml`。迁移现有设置前请阅读下方行为说明。
+Scoop 会自动启用便携数据。手动使用时，先停止程序，在 exe 旁建立空文件 `portable`，设置便会改用旁边的 `data/Earmuff.toml`。迁移现有设置或了解交互与暂停细节前，请阅读下方说明。
 
 [使用与行为](https://github.com/Hezric/Earmuff/blob/main/docs/features/volume-guard.md)
 

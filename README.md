@@ -7,8 +7,14 @@
 
 <p align="center"><img src="docs/images/flyout.en.png" width="864" alt="Earmuff flyout in light and dark themes"><br><sub>Browser preview with simulated devices. Windows uses its native material.</sub></p>
 
+Plug in headphones, switch an output, or wake from a system reset, and Windows can suddenly jump back to 100%—loud enough to sting. Earmuff sits quietly in the tray and catches those spikes before they reach your ears. New devices are protected by default: full volume drops to 10%, and anything above 42% is pulled back to the cap. Each device keeps its own switch.
 
-Earmuff watches your Windows output and softens sudden volume jumps. New devices are protected by default: full volume drops to 10%, and other levels above 42% are capped. Each device has its own switch.
+| Capability | Earmuff | Windows Volume Mixer | EarTrumpet / SoundSwitch |
+| --- | :---: | :---: | :---: |
+| Automatically catches sudden jumps to 100% | ✓ | ✗ | ✗ |
+| Enforces a configurable volume ceiling per device | ✓ | ✗ | ✗ |
+| Protects newly connected outputs by default | ✓ | ✗ | ✗ |
+| Timed pause with automatic resume | ✓ | ✗ | ✗ |
 
 ## Install
 
@@ -38,11 +44,11 @@ https://github.com/vercel-labs/skills; Node.js 22.20+). Verify its path and cont
 
 ## Use
 
-Click the tray icon to open the flyout; right-click to pause, resume, or quit. Repeated clicks during opening keep the pending flyout open; a click after opening completes closes it. Choose devices and limits in settings. An unprotected device is left untouched; restarting resumes protection. Settings default to `%APPDATA%\Earmuff\Earmuff.toml`.
+Click the tray icon to open or close the flyout; right-click to pause, resume, or quit. Open settings to pick which devices to guard and tune the volume ceiling and drop level. Unprotected devices are left untouched, and restarting resumes protection. Settings default to `%APPDATA%\Earmuff\Earmuff.toml`.
 
 Earmuff limits Windows volume percentages, not measured sound pressure.
 
-Scoop enables portable data automatically. Outside Scoop, stop the app and create an empty `portable` file beside the executable; settings then use `data/Earmuff.toml`. See the behavior guide below before migrating existing settings.
+Scoop enables portable data automatically. Outside Scoop, stop the app and create an empty `portable` file beside the executable; settings then use `data/Earmuff.toml`. See the behavior guide below before migrating existing settings or checking click and pause details.
 
 [Usage and behavior](https://github.com/Hezric/Earmuff/blob/main/docs/features/volume-guard.md)
 
