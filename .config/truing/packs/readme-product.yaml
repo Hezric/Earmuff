@@ -21,6 +21,6 @@ rules:
       paths: ["README*.md"]
       extract: markdown_sections
     primitive: noul
-    instructions: Does this user-facing section dump internal specifications rather than provide necessary usage guidance?
+    instructions: Does this user-facing section contain internal specifications or maintainer build, signing, or keystore setup instead of usage guidance? Allow installation and verification of published releases.
     flip: true
     severity: block
