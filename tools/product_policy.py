@@ -154,14 +154,28 @@ def documents(root, package, private):
     privacy = "readme-hygiene-and-privacy"
     readmes = [root / "README.md", root / "README.zh-CN.md"]
     require(all(p.is_file() for p in readmes), offline if package else pair, root)
+    tracked_files = []
     if not package:
         dependabot(root / ".github/dependabot.yml")
+        tracked_files = [
+            name
+            for name in subprocess.check_output(
+                ["git", "ls-files", "-z", "--", ".local-state/", "*.md"]
+            )
+            .decode()
+            .split("\0")
+            if name
+        ]
         if not private:
             ignored = subprocess.run(
                 ["git", "check-ignore", "-q", ".local-state/probe"]
             )
-            tracked = subprocess.check_output(["git", "ls-files", ".local-state/"])
-            require(ignored.returncode == 0 and not tracked, privacy, ".local-state/")
+            tracked_local = any(
+                name.startswith(".local-state/") for name in tracked_files
+            )
+            require(
+                ignored.returncode == 0 and not tracked_local, privacy, ".local-state/"
+            )
     docs = {p: parse(p) for p in readmes}
     for i, p in enumerate(readmes):
         text, links = docs[p]
@@ -213,12 +227,11 @@ def documents(root, package, private):
             )
     paths = list(readmes)
     if not package:
-        tracked = (
-            subprocess.check_output(["git", "ls-files", "-z", "*.md"])
-            .decode()
-            .split("\0")
-        )
-        paths += [root / name for name in tracked if name and root / name not in docs]
+        paths += [
+            root / name
+            for name in tracked_files
+            if name.endswith(".md") and root / name not in docs
+        ]
         if (root / "AGENTS.md").exists() and root / "AGENTS.md" not in paths:
             paths.append(root / "AGENTS.md")
     screenshots = {p: set() for p in readmes}

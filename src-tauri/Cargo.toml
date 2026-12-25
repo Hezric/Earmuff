@@ -8,6 +8,12 @@ repository = "https://github.com/Hezric/Earmuff"
 
 [lib]
 name = "earmuff"
+doctest = false
+
+[[bin]]
+name = "earmuff"
+path = "src/main.rs"
+test = false
 
 [build-dependencies]
 tauri-build = { version = "2.7.4", features = [] }
