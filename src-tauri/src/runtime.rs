@@ -226,7 +226,7 @@ fn run_loop(
         let _ = app.emit("state-changed", &snapshot);
         let idle_snapshot = snapshot.clone();
         if let Some(reply) = reply {
-            let _ = reply.send(action_error.map_or_else(|| Ok(snapshot), Err));
+            let _ = reply.send(action_error.map_or(Ok(snapshot), Err));
         }
         let remaining = guard.state(clock.elapsed().as_secs()).pause_remaining;
         next = loop {

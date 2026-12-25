@@ -1,5 +1,7 @@
-<!-- hezric-kit: rev=4 -->
+<!-- hezric-kit: rev=5 -->
 # Earmuff
+
+## Scope
 
 Earmuff is a Windows-only Rust + Tauri tray app. Public source, issues, commits, and documentation are English. Keep `README.zh-CN.md` synchronized with the authoritative English README.
 
