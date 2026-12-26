@@ -10,8 +10,8 @@ Earmuff is a Windows-only Rust + Tauri tray app. Public source, issues, commits,
 - Read `docs/features/volume-guard.md` before changing protection, device classification, settings, or flyout behavior.
 - Put all audio writes behind `AudioBackend`. Use the simulated backend in tests; CI has no audio hardware.
 - Never run the resident app or a test that changes real audio without explicit user authorization. Browser preview is safe and uses simulated devices.
-- The core must leave unprotected outputs untouched, including at 100%. Keep notification callbacks non-blocking; audio work and COM lifetimes belong to the worker.
-- Startup belongs to external management. Keep Tauri's initial window list empty; destroy the flyout on dismissal to release its webview.
+- Keep notification callbacks non-blocking; audio work and COM lifetimes belong to the worker.
+- Startup belongs to external management. Destroy the flyout on dismissal to release its webview.
 
 ## Authorities
 
@@ -45,4 +45,4 @@ Run local Cargo and Tauri build/check/test commands through `pwsh -NoProfile -Fi
 
 ## Verification
 
-With dependencies installed, run `vp run test && vp run test:rust && uv run --offline --no-project tools/product_policy.py && truing validate .` in PowerShell 7. Before integration, run `truing run .` and check proposed commit bodies against [delivery rules](.config/truing/delivery.yaml). Keep the inherited product pack and local [rubric](.config/truing/rubric.yaml) rule synchronized with [packs](.config/truing/packs/). Keep headers within 72 characters and aim for 50. Use lowercase prose, preserve brand casing and reserve backticks for technical tokens. Explain one change in a sentence or list multiple changes with `- ` bullets. Keep both README languages synchronized.
+With dependencies installed, run `vp run test && vp run test:rust && uv run --offline --no-project tools/product_policy.py && truing validate .` in PowerShell 7. Before integration, run `truing run .` and check proposed commit bodies against [delivery rules](.config/truing/delivery.yaml). Keep headers within 72 characters and aim for 50. Use lowercase prose, preserve brand casing and reserve backticks for technical tokens. Explain one change in a sentence or list multiple changes with `- ` bullets.

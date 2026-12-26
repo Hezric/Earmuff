@@ -7,3 +7,4 @@ src-tauri/gen/
 *.log
 playwright-results/
 verdicts.json
+/.config/truing/overview-README*.md

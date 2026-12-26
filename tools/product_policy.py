@@ -157,6 +157,29 @@ def documents(root, package, private):
     tracked_files = []
     if not package:
         dependabot(root / ".github/dependabot.yml")
+        if root == Path(__file__).resolve().parents[1]:
+            for source in (root / "src-tauri/src").rglob("*.rs"):
+                text = source.read_text("utf8")
+                if source == root / "src-tauri/src/audio.rs":
+                    callbacks, worker = text.split("pub struct WindowsAudio", 1)
+                    require(not re.search(r"\b(?:sleep|wait|join|recv|lock|block_on|SetMasterVolumeLevelScalar)\s*\(", callbacks),
+                            "send notification events to the audio worker without blocking", source)
+                    start = worker.index("impl AudioBackend for WindowsAudio")
+                    end = worker.index("impl Drop for WindowsAudio", start)
+                    text = callbacks + worker[:start] + worker[end:]
+                require(not re.search(r"\b(?:Set(?:Master|Channel)VolumeLevel(?:Scalar)?|SetMute)\s*\(", text),
+                        "keep native volume writes inside AudioBackend", source)
+            config = json.loads((root / "src-tauri/tauri.conf.json").read_text(encoding="utf8"))
+            require(config["app"].get("windows") == [], "set app.windows to [] for tray-only startup", root)
+            rules = root / ".config/truing"
+            public = (rules / "packs/readme-public.yaml").read_text(encoding="utf8").partition("rules:\n")[2]
+            require(public and (rules / "rubric.yaml").read_text(encoding="utf8").partition("rules:\n")[2].startswith(public),
+                    "copy the public README rule from the tracked pack into the rubric", rules)
+            # Truing 0.1 splits whole files at blank lines. Keep the overview together.
+            for path in readmes:
+                intro = re.split(r"(?m)^## ", path.read_text(encoding="utf8"), maxsplit=1)[0]
+                lines = [line for line in intro.splitlines() if line.strip() and not line.lstrip().startswith("<")]
+                (rules / ("overview-" + path.name)).write_text("\n".join(lines), encoding="utf8")
         tracked_files = [
             name
             for name in subprocess.check_output(
