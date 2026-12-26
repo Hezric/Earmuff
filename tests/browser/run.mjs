@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { mkdirSync, rmSync } from "node:fs";
+import { mkdirSync, rmSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { chromium, expect as pwExpect } from "@playwright/test";
 import { createServer } from "vite-plus";
@@ -22,11 +22,12 @@ const expect = new Proxy(pwExpect, {
 const collected = [];
 const scopeStack = [{ prefix: [], use: {} }];
 
-function test(title, fn) {
+function test(title, fn, needsPage = true) {
   const scope = scopeStack[scopeStack.length - 1];
   collected.push({
     title: [...scope.prefix, title].join(" › "),
     use: { ...scope.use },
+    needsPage,
     fn,
   });
 }
@@ -49,7 +50,7 @@ test.info = () => {
 };
 
 registerGeometryTests(test, expect);
-registerPresentationTests(test, expect);
+registerPresentationTests((title, fn) => test(title, fn, false), expect);
 
 const slug = (name) =>
   name
@@ -66,22 +67,21 @@ mkdirSync(OUTPUT_DIR, { recursive: true });
 let server;
 let browser;
 try {
-  const [startedServer, launchedBrowser] = await Promise.all([
+  const startup = await Promise.allSettled([
     createServer({
       server: { host: "127.0.0.1", port: 0, strictPort: false, watch: null, hmr: false },
       logLevel: "error",
     }).then(async (s) => {
+      server = s;
       await s.listen();
       await s.warmupRequest("/src/main.js");
-      return s;
     }),
     chromium.launch({
       headless: true,
       args: ["--disable-extensions", "--disable-background-networking", "--mute-audio"],
-    }),
+    }).then(instance => { browser = instance; }),
   ]);
-  server = startedServer;
-  browser = launchedBrowser;
+  for (const result of startup) if (result.status === "rejected") throw result.reason;
   const address = server.httpServer.address();
   const baseURL = `http://127.0.0.1:${address.port}`;
 
@@ -95,15 +95,16 @@ try {
           mkdirSync(testDir, { recursive: true });
           return join(testDir, ...segments);
         },
-        attach: async () => {},
+        attach: async (name, { path }) => {
+          const file = statSync(path);
+          if (!file.isFile() || !file.size) throw new Error(`Missing screenshot: ${name}`);
+        },
       };
       const t0 = performance.now();
       return infoStorage.run(info, async () => {
-        const params = /\(\s*\{([^}]*)\}/.exec(entry.fn.toString())?.[1] ?? "";
-        const needsPage = /\bpage\b/.test(params);
         let context;
         try {
-          if (needsPage) {
+          if (entry.needsPage) {
             context = await browser.newContext({ baseURL, ...entry.use });
             await context.addInitScript(() => {
               const original = window.setInterval;
