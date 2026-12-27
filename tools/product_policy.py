@@ -183,22 +183,18 @@ def documents(root, package, private):
         tracked_files = [
             name
             for name in subprocess.check_output(
-                ["git", "ls-files", "-z", "--", ".local-state/", "*.md"]
+                ["git", "ls-files", "-z", "--", ".local-state/", ".agent-state/", "*.md"]
             )
             .decode()
             .split("\0")
             if name
         ]
         if not private:
-            ignored = subprocess.run(
-                ["git", "check-ignore", "-q", ".local-state/probe"]
-            )
             tracked_local = any(
-                name.startswith(".local-state/") for name in tracked_files
+                name.split("/", 1)[0] in {".local-state", ".agent-state"}
+                for name in tracked_files
             )
-            require(
-                ignored.returncode == 0 and not tracked_local, privacy, ".local-state/"
-            )
+            require(not tracked_local, privacy, "checkout-local state")
     docs = {p: parse(p) for p in readmes}
     for i, p in enumerate(readmes):
         text, links = docs[p]
