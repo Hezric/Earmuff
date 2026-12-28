@@ -1,12 +1,14 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { mkdirSync, rmSync, statSync } from "node:fs";
+import { mkdirSync, mkdtempSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { chromium, expect as pwExpect } from "@playwright/test";
 import { createServer } from "vite-plus";
 import { registerGeometryTests } from "./geometry.spec.js";
 import { registerPresentationTests } from "./presentation.spec.js";
 
-const OUTPUT_DIR = "playwright-results";
+mkdirSync("playwright-results", { recursive: true });
+const OUTPUT_DIR = mkdtempSync(join("playwright-results", "run-"));
+const executablePath = process.env.HEZRIC_TEST_CHROME?.trim();
 const infoStorage = new AsyncLocalStorage();
 
 // Keep polling tight without relaxing any assertion or timeout.
@@ -50,7 +52,7 @@ test.info = () => {
 };
 
 registerGeometryTests(test, expect);
-registerPresentationTests((title, fn) => test(title, fn, false), expect);
+registerPresentationTests((title, fn) => test(title, fn, false), expect, OUTPUT_DIR);
 
 const slug = (name) =>
   name
@@ -60,8 +62,6 @@ const slug = (name) =>
     .slice(0, 80);
 
 const started = performance.now();
-rmSync(OUTPUT_DIR, { recursive: true, force: true });
-mkdirSync(OUTPUT_DIR, { recursive: true });
 
 // Overlap in-process Vite dev server startup (no watcher/HMR) with single bundled headless Chromium launch.
 let server;
@@ -78,6 +78,7 @@ try {
     }),
     chromium.launch({
       headless: true,
+      ...(executablePath ? { executablePath, chromiumSandbox: true } : {}),
       args: ["--disable-extensions", "--disable-background-networking", "--mute-audio"],
     }).then(instance => { browser = instance; }),
   ]);
