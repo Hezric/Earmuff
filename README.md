@@ -29,7 +29,7 @@ Or download the Windows x64 archive from [Releases](https://github.com/Hezric/Ea
 
 ## Use with an agent
 
-Give your agent this prompt.
+Copy this installation prompt to your agent.
 
 ```text
 Install Earmuff from https://github.com/Hezric/Earmuff/releases/latest.
@@ -42,11 +42,21 @@ none, ask first and recommend npx skills add Hezric/Earmuff -g (Vercel skills CL
 https://github.com/vercel-labs/skills; Node.js 22.20+). Verify its path and contents.
 ```
 
-## Use
+## Default settings
 
-Click the tray icon to open or close the flyout; right-click to pause, resume, or quit. Open settings to pick which devices to guard and tune the volume ceiling and drop level. Unprotected devices are left untouched, and restarting resumes protection. Settings default to `%APPDATA%\Earmuff\Earmuff.toml`.
+A volume level that feels comfortable on speakers can hurt when you switch to headphones. Windows Volume Mixer sets the current level. Earmuff can lower it again if another program turns it up. Here is what happens with the default settings.
 
-Earmuff limits Windows volume percentages, not measured sound pressure.
+| Incoming volume | Protected output | Unprotected output |
+| --- | --- | --- |
+| 30% | 30% | 30% |
+| 60% | 42% | 60% |
+| 100% | 10% | 100% |
+
+The slider percentage does not measure sound pressure.
+
+Click the tray icon to choose which devices to protect. Right-click to pause, resume or quit. Restarting resumes protection. Settings are saved in `%APPDATA%\Earmuff\Earmuff.toml` by default.
+
+## Portable settings
 
 Scoop enables portable data automatically. Outside Scoop, stop the app and create an empty `portable` file beside the executable; settings then use `data/Earmuff.toml`. See the behavior guide below before migrating existing settings or checking click and pause details.
 

@@ -29,7 +29,7 @@ scoop install zephyr/earmuff
 
 ## 交给智能体
 
-把下面这段话交给智能体。
+将下面的安装提示复制给你的智能体。
 
 ```text
 从 https://github.com/Hezric/Earmuff/releases/latest 安装 Earmuff。
@@ -41,11 +41,21 @@ npx skills add Hezric/Earmuff -g（Vercel skills CLI，https://github.com/vercel
 要求 Node.js 22.20 及以上）。确认安装位置和完整内容。
 ```
 
-## 使用
+## 默认设置
 
-单击托盘图标展开或收起浮窗，右键可暂停、恢复或退出。在设置中可以勾选要保护的设备，并调整上限与回落音量。关闭保护的设备不会被改动；重启后会自动恢复保护。设置默认保存在 `%APPDATA%\Earmuff\Earmuff.toml`。
+用音箱时听着舒服的音量，换成耳机可能就太响了。Windows 音量合成器调整设备当前的音量。如果其他程序随后调高音量，Earmuff 会自动把它降下来。使用默认设置时，Windows 音量滑块会这样变化。
 
-Earmuff 限制的是 Windows 音量百分比，并非实测声压。
+| 调整前 | 受保护的设备 | 未受保护的设备 |
+| --- | --- | --- |
+| 30% | 30% | 30% |
+| 60% | 42% | 60% |
+| 100% | 10% | 100% |
+
+滑块上的百分比不能用来测量声压。
+
+单击托盘图标可选择要保护的设备，右键可暂停、恢复或退出。重启后会自动恢复保护。设置默认保存在 `%APPDATA%\Earmuff\Earmuff.toml`。
+
+## 便携设置
 
 Scoop 会自动启用便携数据。手动使用时，先停止程序，在 exe 旁建立空文件 `portable`，设置便会改用旁边的 `data/Earmuff.toml`。迁移现有设置或了解交互与暂停细节前，请阅读下方说明。
 

@@ -1,7 +1,9 @@
-<!-- hezric-kit: rev=5 -->
+<!-- hezric-kit: rev=9 -->
 # Earmuff
 
 ## Scope
+
+GitHub hosts the canonical public product repository at Hezric/Earmuff.
 
 Earmuff is a Windows-only Rust + Tauri tray app. Public source, issues, commits, and documentation are English. Keep `README.zh-CN.md` synchronized with the authoritative English README.
 
@@ -18,6 +20,8 @@ Earmuff is a Windows-only Rust + Tauri tray app. Public source, issues, commits,
 GitHub Issues in `Hezric/Earmuff` is the tracker. Specifications are parent issues and tickets are native sub-issues. Labels: `ready-for-agent`, `in-progress`, `blocked`, `done`. Close accepted work with its PR/commit and evidence.
 
 ## Public collaboration
+
+Obtain a one-time PIN before opening a public issue, pull request or discussion. Sign commits and release tags with SSH. Direct updates to linear main require verified signatures and green checks for the exact commit.
 
 Use short-lived `<type>/<short-desc>` branches and one squash PR per coherent change. Every commit and PR title follows scoped Conventional Commits in `cchk.toml`, lowercase where meaning permits. Use a scoped `feat` for the initial product. Sign commits and release tags. If signing is unavailable, retain work locally and restore signatures before publishing.
 
